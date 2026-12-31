@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Rubik", "Heebo", system-ui, sans-serif;
+  --font-sans: "Heebo", "Rubik", system-ui, sans-serif;
+  --font-script: "Caveat", "Playpen Sans Hebrew", cursive;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-lodge-cream: #f6f0e6;
+  --color-lodge-sand: #ece2d2;
+  --color-lodge-card: #fbf7f0;
+  --color-lodge-basalt: #231e1a;
+  --color-lodge-hearth: #2b221c;
+  --color-lodge-timber: #4b382a;
+  --color-lodge-amber: #c98229;
+  --color-lodge-amber-deep: #9f6318;
+  --color-lodge-amber-soft: #f3dfb6;
+  --color-lodge-olive: #3f5b3d;
+  --color-lodge-olive-soft: #e2e9df;
+  --color-lodge-terracotta: #a84b2e;
+  --color-lodge-cobalt: #2c6ec7;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 14px);
+
+  --animate-marquee: marquee var(--duration, 42s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 42s) linear infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed, 3s) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed, 3s) * 2) infinite linear;
+}
+
+:root {
+  --radius: 1rem;
+  --background: #f6f0e6;
+  --foreground: #231e1a;
+  --card: #fbf7f0;
+  --card-foreground: #231e1a;
+  --popover: #fbf7f0;
+  --popover-foreground: #231e1a;
+  --primary: #3f5b3d;
+  --primary-foreground: #fbf7f0;
+  --secondary: #ece2d2;
+  --secondary-foreground: #231e1a;
+  --muted: #e9dfd0;
+  --muted-foreground: #5c4f43;
+  --accent: #f3dfb6;
+  --accent-foreground: #231e1a;
+  --destructive: #a84b2e;
+  --destructive-foreground: #fbf7f0;
+  --border: #d7c9b6;
+  --input: #d2c3ae;
+  --ring: #c98229;
+
+  /* Measured motion tokens (Workflow #5: reanimate / Capture Motion) */
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-hero-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-crisp-out: cubic-bezier(0.25, 0.1, 0.35, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap, 1rem))); }
+}
+
+@keyframes marquee-vertical {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - var(--gap, 1rem))); }
+}
+
+@keyframes shimmer-slide {
+  to { transform: translate(calc(100cqw - 100%), 0); }
+}
+
+@keyframes spin-around {
+  0% { transform: translateZ(0) rotate(0); }
+  15%, 35% { transform: translateZ(0) rotate(90deg); }
+  65%, 85% { transform: translateZ(0) rotate(270deg); }
+  100% { transform: translateZ(0) rotate(360deg); }
+}
+
+@keyframes hero-soft-settle {
+  from { transform: scale(1.045); }
+  to { transform: scale(1); }
+}
+
+@keyframes curtain-reveal {
+  from {
+    clip-path: inset(12% 0% 12% 0% round 24px);
+    transform: scale(1.04);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0% round 24px);
+    transform: scale(1);
+  }
+}
+
+html {
+  background-color: #f6f0e6;
+  color: #231e1a;
+  font-family: "Heebo", "Rubik", system-ui, sans-serif;
+  scroll-behavior: auto; /* Lenis owns smooth wheel damping */
+  overflow-x: clip;
+}
+
+body {
+  background-color: #f6f0e6;
+  color: #231e1a;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(201, 130, 41, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(63, 91, 61, 0.07) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+html[dir="rtl"] .font-script-locale {
+  font-family: "Playpen Sans Hebrew", "Caveat", cursive;
+}
+
+html[dir="ltr"] .font-script-locale {
+  font-family: "Caveat", "Playpen Sans Hebrew", cursive;
+}
+
+/* Keep Latin brand name clean and isolated inside Hebrew RTL runs */
+.brand-wordmark {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: "Rubik", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@layer components {
+  /* Layered warm lodge shadow depth (no flat 2D boxes) */
+  .lodge-surface {
+    background-color: #fbf7f0;
+    border: 1px solid rgba(139, 114, 86, 0.22);
+    box-shadow:
+      0 1px 0 rgba(255, 252, 245, 0.9) inset,
+      0 2px 4px rgba(43, 34, 28, 0.05),
+      0 14px 32px -12px rgba(43, 34, 28, 0.14);
+  }
+
+  .lodge-frame {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: clip;
+    border: 1px solid rgba(255, 248, 232, 0.55);
+    box-shadow:
+      0 2px 6px rgba(35, 30, 26, 0.12),
+      0 22px 44px -18px rgba(35, 30, 26, 0.34);
+  }
+
+  .lodge-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 245, 224, 0.18), inset 0 -48px 72px -34px rgba(28, 21, 16, 0.55);
+  }
+}
+
+.lodge-hearth-band {
+  background-color: #2b221c;
+  color: #f6f0e6;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(201, 130, 41, 0.2) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 84%, rgba(63, 91, 61, 0.18) 0%, transparent 46%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* Tactile press feedback — GPU-only, explicit properties (no transition: all) */
+.lodge-press {
+  transition: transform 140ms var(--ease-press), opacity 180ms var(--ease-crisp-out), background-color 180ms ease;
+}
+.lodge-press:active {
+  transform: scale(0.97);
+}
+
+/* Hero soft image settle matching momoamo hero-in-soft (1800ms) */
+.hero-media-settle {
+  animation: hero-soft-settle 1800ms var(--ease-expo-out) both;
+}
+
+/* Native CSS scroll-driven subtle parallax/curtain (animation-timeline ALWAYS AFTER animation shorthand!) */
+@supports (animation-timeline: view()) {
+  .scroll-curtain-enhance {
+    animation: curtain-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 40%;
+  }
+}
+
+/* Hover gating: only fine pointers get hover lifts (no stuck touch hovers) */
+@media (hover: hover) and (pointer: fine) {
+  .lodge-hover-lift {
+    transition: transform 280ms var(--ease-expo-out), box-shadow 280ms var(--ease-expo-out);
+  }
+  .lodge-hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 0 rgba(255, 252, 245, 0.9) inset,
+      0 6px 14px rgba(43, 34, 28, 0.08),
+      0 24px 44px -16px rgba(43, 34, 28, 0.22);
+  }
+}
+
+/* Ensure touch targets are comfortable */
+.tap-target {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+/* Custom warm focus rings */
+:focus-visible {
+  outline: 2px solid #c98229;
+  outline-offset: 2px;
+}
+
+/* Respect prefers-reduced-motion: gentler crossfades, zero positional travel */
+@media (prefers-reduced-motion: reduce) {
+  .hero-media-settle,
+  .scroll-curtain-enhance {
+    animation: none !important;
+  }
+  .lodge-press,
+  .lodge-hover-lift {
+    transition: opacity 160ms ease !important;
+  }
+  .lodge-hover-lift:hover {
+    transform: none !important;
+  }
+  [data-motion-id="lodge-marquee"] * {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Helper to pause marquee on hover */
+.group:hover .marquee-pause {
+  animation-play-state: paused;
+}
+
+/* Smooth RTL/LTR marquee handling */
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--gap, 1rem);
+  animation: marquee var(--duration, 42s) linear infinite;
+}
+html[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+}
